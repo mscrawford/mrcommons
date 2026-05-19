@@ -7,7 +7,10 @@
 calcAWMSconfShr(rev = "0.1")
 }
 \arguments{
-\item{rev}{revision number of madrat run}
+\item{rev}{revision number of madrat run. The scenario set produced here (constant, ssp1 to ssp5,
+transformation) first ships with the input-data revision held in the package constant
+\code{awmsScenarioSetRevision}; older revisions expect the previous set (sdp, a1, a2, b1, b2,
+GoodPractice), which this version no longer produces, so they are refused with an error.}
 }
 \value{
 List of magpie objects with results on country level, weight on country level, unit and description.
@@ -18,12 +21,12 @@ Starting with IPCC 2005 values, turning into scenarios for the future.
 }
 \examples{
 \dontrun{
-calcOutput("AWMSconfShr")
+calcOutput("AWMSconfShr", rev = mrcommons:::awmsScenarioSetRevision)
 }
 }
 \seealso{
 \code{\link[=calcAWMSconfShrPast]{calcAWMSconfShrPast()}}
 }
 \author{
-Benjamin Leon Bodirsky. Modifications by Edna J. Molina Bacca
+Benjamin Leon Bodirsky. Modifications by Edna J. Molina Bacca. Re-written by Michael Crawford.
 }
