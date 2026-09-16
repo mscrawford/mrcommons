@@ -1,5 +1,8 @@
 # First input-data revision that ships the rewritten AWMS scenario set
-# (constant, ssp1 to ssp5, transformation). Change here only.
+# (constant, ssp1 to ssp5, transformation). Change here only. The guard below applies
+# to callers that state a revision (fullMAGPIE passes rev = rev); callers that leave
+# rev at its default (calcManureRecyclingCroplandPast, calcEmisNitrogenAWMSPast) take
+# the scenario set as produced.
 awmsScenarioSetRevision <- "4.135"
 
 #' @title calcAWMSconfShr
@@ -7,8 +10,9 @@ awmsScenarioSetRevision <- "4.135"
 #' Starting with IPCC 2005 values, turning into scenarios for the future.
 #' @param rev revision number of madrat run. The scenario set produced here (constant, ssp1 to ssp5,
 #' transformation) first ships with the input-data revision held in the package constant
-#' \code{awmsScenarioSetRevision}; older revisions expect the previous set (sdp, a1, a2, b1, b2,
-#' GoodPractice), which this version no longer produces, so they are refused with an error.
+#' \code{awmsScenarioSetRevision}; an explicitly given older revision expects the previous set
+#' (sdp, a1, a2, b1, b2, GoodPractice), which this version no longer produces, so it is refused with
+#' an error. Calls that do not pass \code{rev} are not checked.
 #' @return List of magpie objects with results on country level, weight on country level, unit and description.
 #' @author Benjamin Leon Bodirsky. Modifications by Edna J. Molina Bacca. Re-written by Michael Crawford.
 #' @seealso
@@ -21,7 +25,7 @@ awmsScenarioSetRevision <- "4.135"
 
 calcAWMSconfShr <- function(rev = "0.1") {
 
-  if (as.numeric_version(rev) < as.numeric_version(awmsScenarioSetRevision)) {
+  if (!missing(rev) && as.numeric_version(rev) < as.numeric_version(awmsScenarioSetRevision)) {
     stop("calcAWMSconfShr: revision ", as.character(rev), " is older than ", awmsScenarioSetRevision,
          ", the first revision that ships the rewritten AWMS scenario set (constant, ssp1 to ssp5, ",
          "transformation). Older revisions expect the previous set (sdp, a1, a2, b1, b2, GoodPractice), ",
