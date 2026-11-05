@@ -4,12 +4,17 @@
 \alias{calcMACCsN2O}
 \title{Calculation of N2O MAC curves of Energy Industry and Landuse}
 \usage{
-calcMACCsN2O(sector = "all", source = "ImageMacc")
+calcMACCsN2O(sector = "all", source = "ImageMacc", spline = FALSE)
 }
 \arguments{
 \item{sector}{"all" or "landuse"; "all"" includes energy_industry and landuse}
 
 \item{source}{"ImageMacc" or "PBL_MACC_2019"}
+
+\item{spline}{if TRUE, smooth the curves over time with a spline anchored at 2025, 2050 and 2100, then make
+them non-decreasing along the price steps (\code{toolMonotoneAlongSteps})
+(\code{toolTimeSpline}); MAgPIE reads that output as the "PBL_2022_spline" MACC version.
+FALSE (default) returns the curves unchanged.}
 }
 \value{
 MAgPIE object

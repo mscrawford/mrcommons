@@ -9,6 +9,10 @@
 #'
 #' @param sector "all" or "landuse"; "all" includes energy_industry and landuse
 #' @param source "ImageMacc" or "PBL_MACC_2019"
+#' @param spline if TRUE, smooth the curves over time with a spline anchored at 2025, 2050 and 2100, then make
+#' them non-decreasing along the price steps (\code{toolMonotoneAlongSteps})
+#' (\code{toolTimeSpline}); MAgPIE reads that output as the "PBL_2022_spline" MACC version.
+#' FALSE (default) returns the curves unchanged.
 #' @return MAgPIE object
 #' @author Nele Steinmetz, Florian Humpenoeder, Michael Windisch
 #' @seealso [madrat::calcOutput()], [readImageMacc()],
@@ -18,7 +22,7 @@
 #' calcOutput("MACCsCH4")
 #' }
 #' @importFrom magclass getNames
-calcMACCsCH4 <- function(sector = "all", source = "ImageMacc" # nolint: object_name_linter.
+calcMACCsCH4 <- function(sector = "all", source = "ImageMacc", spline = FALSE # nolint: object_name_linter.
 ) {
   # readSource CH4 and baseline Emissions
   if (source == "ImageMacc") { # nolint
@@ -204,6 +208,13 @@ calcMACCsCH4 <- function(sector = "all", source = "ImageMacc" # nolint: object_n
     x <- new.magpie(getItems(w, dim = 1), seq(2105, 2150, 5), getNames(w), 0)
     x[, , ] <- setYears(w[, 2100, ], NULL)
     w <- mbind(w, x)
+  }
+
+  if (isTRUE(spline)) {
+    ch4 <- toolTimeSpline(ch4, dof = 5, peggedYears = c(2025, 2050, 2100))
+    # the smoother acts on each price step separately: restore non-decreasing abatement along the steps
+    ch4 <- toolMonotoneAlongSteps(ch4)
+    description <- paste(description, "(smoothed over time, spline anchored at 2025, 2050 and 2100, then made non-decreasing along the price steps)")
   }
 
   return(list(x = ch4, weight = w, unit = unit, description = description))
