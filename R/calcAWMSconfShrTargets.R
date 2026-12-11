@@ -2,9 +2,16 @@
 #' @description Share of confined manure nitrogen managed in each animal waste management system (AWMS),
 #' with future scenarios built from target shares: absolute targets (for example the digester share) and
 #' relative changes (for example the lagoon share) applied to each country's 2010 shares, with the rest
-#' distributed in proportion to the 2010 shares. Scenarios: constant, ssp1 to ssp5 and transformation.
+#' distributed in proportion to the 2010 shares. Scenarios: constant, ssp1 to ssp5, transformation,
+#' goodpractice and goodpractice_slow.
 #' History (up to 2010) and the constant scenario are identical to [calcAWMSconfShr()]; the scenarios after
 #' 2010 differ. MAgPIE reads this output as f55_awms_shr_targets.cs4.
+#'
+#' goodpractice sets the digester share to 0.30, 0.50 and 0.70 in 2030, 2050 and 2100: the digester targets
+#' of the former GoodPractice scenario of [calcAWMSconfShr()] from 2030 on (that scenario also had 0.15 in
+#' 2015, which is not used here). goodpractice_slow reaches the same 2050 and 2100 targets from 0.20 in 2030.
+#' In both, every other system keeps its 2010 proportion of the rest. No literature source is recorded for
+#' these targets, here or in [calcAWMSconfShr()].
 #' @return List of magpie objects with results on country level, weight on country level, unit and description.
 #' @author Michael Crawford, Edna J. Molina Bacca, Benjamin Leon Bodirsky
 #' @seealso [calcAWMSconfShr()], [toolAWMSScenarioTargets()], [calcAWMSconfShrPast()]
@@ -84,6 +91,38 @@ calcAWMSconfShrTargets <- function() {
                                                     c(0.35, 1.50),
                                                     c(0.70, 2.00)),
                                  typeAWMS    = c("target", "relative_change"),
+                                 out)
+
+  # Good-practice scenarios: a larger digester share, every other system in proportion to 2010.
+  # The digester targets of goodpractice (0.30 / 0.50 / 0.70 in 2030 / 2050 / 2100) are those of the
+  # former GoodPractice scenario of calcAWMSconfShr from 2030 on; no literature source is recorded for them.
+  # goodpractice_slow starts from 0.20 in 2030 and reaches the same 2050 and 2100 targets.
+  # GAMS ignores the case of labels: in MAgPIE, goodpractice is the set element GoodPractice of the legacy data
+  # (f55_awms_shr.cs4); c55_awms_shr_version decides which of the two the model reads.
+  # Caveat: these scenarios act through the digester's loss parameters, which are placeholders, not IPCC
+  # values. In the IPCC source files read by calcEF3confinement (readSource("IPCC"), folder
+  # sources/IPCC), ch10_Frac_LossMS.csv sets the digester's total N loss to 0.10 ("set to 10% due to lack of
+  # data") and ch10_Frac_GasMS.csv its volatilisation to 0.05 without comment; IPCC 2006 Vol. 4 Ch. 10
+  # (Tables 10.22 and 10.23) has no digester row. The digester's direct N2O factor (0, ch10_awms_conf_ef3.csv)
+  # is the IPCC value.
+  out <- toolAWMSScenarioTargets(name        = "goodpractice",
+                                 startYear   = "y2010",
+                                 targetYears = c("y2030", "y2050", "y2100"),
+                                 targetAWMS  = c("digester"),
+                                 valuesAWMS  = list(c(0.30),
+                                                    c(0.50),
+                                                    c(0.70)),
+                                 typeAWMS    = c("target"),
+                                 out)
+
+  out <- toolAWMSScenarioTargets(name        = "goodpractice_slow",
+                                 startYear   = "y2010",
+                                 targetYears = c("y2030", "y2050", "y2100"),
+                                 targetAWMS  = c("digester"),
+                                 valuesAWMS  = list(c(0.20),
+                                                    c(0.50),
+                                                    c(0.70)),
+                                 typeAWMS    = c("target"),
                                  out)
 
   # nolint start

@@ -13,9 +13,16 @@ List of magpie objects with results on country level, weight on country level, u
 Share of confined manure nitrogen managed in each animal waste management system (AWMS),
 with future scenarios built from target shares: absolute targets (for example the digester share) and
 relative changes (for example the lagoon share) applied to each country's 2010 shares, with the rest
-distributed in proportion to the 2010 shares. Scenarios: constant, ssp1 to ssp5 and transformation.
+distributed in proportion to the 2010 shares. Scenarios: constant, ssp1 to ssp5, transformation,
+goodpractice and goodpractice_slow.
 History (up to 2010) and the constant scenario are identical to \code{\link[=calcAWMSconfShr]{calcAWMSconfShr()}}; the scenarios after
 2010 differ. MAgPIE reads this output as f55_awms_shr_targets.cs4.
+
+goodpractice sets the digester share to 0.30, 0.50 and 0.70 in 2030, 2050 and 2100: the digester targets
+of the former GoodPractice scenario of \code{\link[=calcAWMSconfShr]{calcAWMSconfShr()}} from 2030 on (that scenario also had 0.15 in
+2015, which is not used here). goodpractice_slow reaches the same 2050 and 2100 targets from 0.20 in 2030.
+In both, every other system keeps its 2010 proportion of the rest. No literature source is recorded for
+these targets, here or in \code{\link[=calcAWMSconfShr]{calcAWMSconfShr()}}.
 }
 \examples{
 \dontrun{
