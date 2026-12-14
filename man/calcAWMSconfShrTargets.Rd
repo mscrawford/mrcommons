@@ -18,10 +18,13 @@ goodpractice.
 History (up to 2010) and the constant scenario are identical to \code{\link[=calcAWMSconfShr]{calcAWMSconfShr()}}; the scenarios after
 2010 differ. MAgPIE reads this output as f55_awms_shr_targets.cs4.
 
-goodpractice sets the digester share to 0.20, 0.50 and 0.70 in 2030, 2050 and 2100: it carries the 2050
-and 2100 digester targets of the former GoodPractice scenario of \code{\link[=calcAWMSconfShr]{calcAWMSconfShr()}}, with a 2030 value of
-0.20 chosen in the Nitrogen-Boundaries project (the former scenario had 0.15 in 2015 and 0.30 in 2030).
-Every other system keeps its 2010 proportion of the rest. No literature source is recorded for these
+goodpractice sets the digester share to 0.124, 0.228, 0.352, 0.456, 0.50 and 0.70 in 2030, 2035, 2040,
+2045, 2050 and 2100. The 2050 and 2100 values are the digester targets of the former GoodPractice scenario
+of \code{\link[=calcAWMSconfShr]{calcAWMSconfShr()}} (which had 0.15 in 2015 and 0.30 in 2030). The 2030 to 2045 values are an eased path
+chosen in the Nitrogen-Boundaries project to join the ssp2 state of 2025 without a step: a smoothstep
+3s^2 - 2s^3 from 0.08 in 2025 to 0.50 in 2050, then linear to 2100. MAgPIE runs read ssp2 up to 2025
+(sm_fix_SSP2), so the values this scenario holds for 2015 to 2025 (linear from 2010 to the 2030 state) are not
+read. Every other system keeps its 2010 proportion of the rest. No literature source is recorded for these
 targets, here or in \code{\link[=calcAWMSconfShr]{calcAWMSconfShr()}}.
 }
 \examples{

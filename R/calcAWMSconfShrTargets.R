@@ -7,10 +7,13 @@
 #' History (up to 2010) and the constant scenario are identical to [calcAWMSconfShr()]; the scenarios after
 #' 2010 differ. MAgPIE reads this output as f55_awms_shr_targets.cs4.
 #'
-#' goodpractice sets the digester share to 0.20, 0.50 and 0.70 in 2030, 2050 and 2100: it carries the 2050
-#' and 2100 digester targets of the former GoodPractice scenario of [calcAWMSconfShr()], with a 2030 value of
-#' 0.20 chosen in the Nitrogen-Boundaries project (the former scenario had 0.15 in 2015 and 0.30 in 2030).
-#' Every other system keeps its 2010 proportion of the rest. No literature source is recorded for these
+#' goodpractice sets the digester share to 0.124, 0.228, 0.352, 0.456, 0.50 and 0.70 in 2030, 2035, 2040,
+#' 2045, 2050 and 2100. The 2050 and 2100 values are the digester targets of the former GoodPractice scenario
+#' of [calcAWMSconfShr()] (which had 0.15 in 2015 and 0.30 in 2030). The 2030 to 2045 values are an eased path
+#' chosen in the Nitrogen-Boundaries project to join the ssp2 state of 2025 without a step: a smoothstep
+#' 3s^2 - 2s^3 from 0.08 in 2025 to 0.50 in 2050, then linear to 2100. MAgPIE runs read ssp2 up to 2025
+#' (sm_fix_SSP2), so the values this scenario holds for 2015 to 2025 (linear from 2010 to the 2030 state) are not
+#' read. Every other system keeps its 2010 proportion of the rest. No literature source is recorded for these
 #' targets, here or in [calcAWMSconfShr()].
 #' @return List of magpie objects with results on country level, weight on country level, unit and description.
 #' @author Michael Crawford, Edna J. Molina Bacca, Benjamin Leon Bodirsky
@@ -94,9 +97,12 @@ calcAWMSconfShrTargets <- function() {
                                  out)
 
   # Good-practice scenario: a larger digester share, every other system in proportion to 2010.
-  # goodpractice (0.20 / 0.50 / 0.70 in 2030 / 2050 / 2100) carries the 2050 and 2100 digester targets of the
-  # former GoodPractice scenario of calcAWMSconfShr; its 2030 value of 0.20 was chosen in the
-  # Nitrogen-Boundaries project (the former scenario had 0.15 in 2015 and 0.30 in 2030). No literature source
+  # goodpractice: the 2050 and 2100 digester targets (0.50, 0.70) are those of the former GoodPractice
+  # scenario of calcAWMSconfShr (which had 0.15 in 2015 and 0.30 in 2030). The 2030 to 2045 targets are an eased
+  # path chosen in the Nitrogen-Boundaries project to join the ssp2 state of 2025 (World digester share about
+  # 0.08), which MAgPIE runs read up to sm_fix_SSP2 = 2025, without a step: 0.08 + 0.42 * (3s^2 - 2s^3) with
+  # s = (year - 2025) / 25, rounded to three decimals. The tool interpolates linearly between target years;
+  # 2015 to 2025 hold the linear path from 2010 to the 2030 state, which runs do not read. No literature source
   # is recorded for these targets.
   # GAMS ignores the case of labels: in MAgPIE, goodpractice is the set element GoodPractice, which also
   # names the legacy scenario (f55_awms_shr.cs4); c55_awms_shr_version decides which of the two the model reads.
@@ -108,9 +114,12 @@ calcAWMSconfShrTargets <- function() {
   # is the IPCC value.
   out <- toolAWMSScenarioTargets(name        = "goodpractice",
                                  startYear   = "y2010",
-                                 targetYears = c("y2030", "y2050", "y2100"),
+                                 targetYears = c("y2030", "y2035", "y2040", "y2045", "y2050", "y2100"),
                                  targetAWMS  = c("digester"),
-                                 valuesAWMS  = list(c(0.20),
+                                 valuesAWMS  = list(c(0.124),
+                                                    c(0.228),
+                                                    c(0.352),
+                                                    c(0.456),
                                                     c(0.50),
                                                     c(0.70)),
                                  typeAWMS    = c("target"),
